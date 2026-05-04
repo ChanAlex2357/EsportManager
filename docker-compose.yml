@@ -1,0 +1,26 @@
+# docker-compose.yml
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: tsnesport
+      POSTGRES_USER: tsn2026
+      POSTGRES_PASSWORD: tsn2026!
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./esport-manager-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tsnesport
+
+  frontend:
+    build: ./esport-manager-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - esport-manager-backend
