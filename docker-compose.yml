@@ -3,9 +3,9 @@ services:
   postgres:
     image: postgres:17
     environment:
-      POSTGRES_DB: tsnesport
-      POSTGRES_USER: tsn2026
-      POSTGRES_PASSWORD: tsn2026!
+      POSTGRES_DB: tsnesport0526
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
     ports:
       - "5432:5432"
 
@@ -16,7 +16,7 @@ services:
     depends_on:
       - postgres
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tsnesport
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tsnesport0526
 
   frontend:
     build: ./esport-manager-frontend
